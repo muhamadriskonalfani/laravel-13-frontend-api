@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->string('google_id')->nullable()->unique()->after('email');
+            $table->string('password')->nullable()->change();
         });
     }
 
@@ -22,7 +23,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->string('password')->nullable(false)->change();
+            $table->dropUnique(['google_id']);
+            $table->dropColumn('google_id');
         });
     }
 };
