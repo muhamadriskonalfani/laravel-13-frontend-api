@@ -27,6 +27,7 @@ class StoreProductRequest extends FormRequest
             'description' => [ 'nullable', 'string', ],
             'price' => [ 'required', 'numeric', 'min:0', ],
             'stock' => [ 'required', 'integer', 'min:0', ],
+            'image' => [ 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', ],
         ];
     }
 }

@@ -27,6 +27,7 @@ class UpdateProductRequest extends FormRequest
             'description' => [ 'sometimes', 'nullable', 'string', ],
             'price' => [ 'sometimes', 'required', 'numeric', 'min:0', ],
             'stock' => [ 'sometimes', 'required', 'integer', 'min:0', ],
+            'image' => [ 'sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', ],
         ];
     }
 }
