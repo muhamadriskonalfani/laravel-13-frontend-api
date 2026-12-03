@@ -52,9 +52,12 @@ class ProductController extends Controller
             'sort_by' => [ 'nullable', 'in:name,price,stock,created_at', ],
             'sort_direction' => [ 'nullable', 'in:asc,desc', ],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'category_id' => ['nullable', 'integer'],
         ]);
 
         $query = $request->user()->products();
+
+        $query->with('category');
 
         // Search
         if (!empty($validated['search'])) {
@@ -83,6 +86,10 @@ class ProductController extends Controller
             } else {
                 $query->where('stock', 0);
             }
+        }
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
         }
 
         // Sorting
@@ -138,6 +145,8 @@ class ProductController extends Controller
             ->products()
             ->create($data);
 
+        $product->load('category');
+
         return response()->json([
             'success' => true,
             'message' => 'Produk berhasil dibuat.',
@@ -152,6 +161,7 @@ class ProductController extends Controller
     {
         $product = $request->user()
             ->products()
+            ->with('category')
             ->findOrFail($id);
 
         return response()->json([
@@ -211,6 +221,8 @@ class ProductController extends Controller
         }
 
         $product->update($data);
+
+        $product->load('category');
 
         return response()->json([
             'success' => true,

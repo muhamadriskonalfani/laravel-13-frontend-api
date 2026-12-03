@@ -26,6 +26,12 @@ class ProductResource extends JsonResource
             'image_url' => $this->image
                 ? Storage::disk('public')->url($this->image)
                 : null,
+
+            'category_id' => $this->category_id,
+            'category' => new CategoryResource(
+                $this->whenLoaded('category')
+            ),
+            
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),
         ];

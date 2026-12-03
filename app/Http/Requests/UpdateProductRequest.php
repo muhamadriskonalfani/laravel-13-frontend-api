@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends FormRequest
 {
@@ -23,6 +24,15 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'category_id' => [
+                'sometimes',
+                'nullable',
+                'integer',
+                Rule::exists('categories', 'id')
+                    ->where(fn ($query) =>
+                        $query->where('user_id', $this->user()->id)
+                    ),
+            ],
             'name' => [ 'sometimes', 'required', 'string', 'max:255', ],
             'description' => [ 'sometimes', 'nullable', 'string', ],
             'price' => [ 'sometimes', 'required', 'numeric', 'min:0', ],
